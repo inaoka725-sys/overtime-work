@@ -128,7 +128,13 @@
   期はファイル名を優先（期替わりでシート名が前期のまま残るため）。ツールは junpo/tools/ledger-sync（Windows 実機で
   登録・実行・ロック時・期替わり・削除を確認済み）。要件 §3-2・§10-1・§10-2
   テスト: vitest 163・ledger-sync 13・RLS 514・rest-check 60・E2E 30 全通過（junpo 6a63faa）・既存アプリの件数不変・残骸0
-- **CAD 端末への取り付け（未）**: 稲岡さんが自宅から VPN＋リモートデスクトップで CAD 端末に入れる（12/11）。鍵の発行
+- **CAD 端末への取り付け（12/11 13時過ぎ 稲岡さん作業中）**: 鍵 cad-1 発行済み（金庫 junpo-ledger-sync-token、DB は
+  ハッシュのみ。試運転の記録は消して last_used_at=null）。取り付け用フォルダ（鍵入り config.json・node.exe v26.15.0）を
+  デスクトップ `junpo-ledger-sync` に作成。稲岡さんが VPN＋リモートで CAD 端末の %LOCALAPPDATA% に貼り付け install.cmd。
+  **終わったら**: ①本番の junpo.sync_tokens（cad-1 の last_used_at・last_note）と ledger_sync（updated_by が
+  ledger-sync:cad-1）で1回目の反映を確認 ②デスクトップの junpo-ledger-sync を削除（鍵入り）③この行を済に。
+  警告文「CAD端末が立ち上がってログインした状態でないと同期できない」（junpo bb99cca）と事務用マニュアル（6-③、2ページ）は反映済み
+- **CAD 端末への取り付け（旧メモ）**: 稲岡さんが自宅から VPN＋リモートデスクトップで CAD 端末に入れる（12/11）。鍵の発行
   （issue-sync-token.mjs）→ 取り付け用フォルダ作成 → 稲岡さんが端末に貼り付けて install.cmd → 1回目の反映を本番で確認。
   リモートは「切断」で終える（サインアウトすると止まる）。再起動後の自動ログインの有無は江端さんに確認
 
